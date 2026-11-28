@@ -13,6 +13,35 @@ CompanyWatch reads the register directly, under GenLayer consensus, and stores
 what the register said: the status word verbatim, the printed date if there is
 one, and the moment it was read.
 
+## Live on studionet
+
+Contract: `0xa297dA7e7333BE384A596BA6Bb50c39058500568`
+Deploy transaction: `0x87d68fa60b3d8812107c80cee32d08e412c459045d2398fae8b89e4bffb5178c`, FINALIZED, three validators agree
+Write transaction: `0xff22aee208681ab613a61d12f6c1b458e5501eca812bc2e0aae0baba163d1756`, FINALIZED, three validators agree on the identical result string
+Explorer: https://explorer-studio.genlayer.com/address/0xa297dA7e7333BE384A596BA6Bb50c39058500568
+
+One write settled all three demo companies against the live register. What the
+chain stored, read back verbatim:
+
+| id | register page | status | status line stored | date stored |
+|---|---|---|---|---|
+| C1 | /company/02202625 | ACTIVE | Active | |
+| C2 | /company/00000006 | DISSOLVED | Dissolved | 10 July 2018 |
+| C3 | /company/01122808 | INSOLVENCY | Liquidation | |
+
+All three carry `state` SETTLED, `version` 1, an empty `reason`, and
+`checked_at` 2026-11-28T23:13:29.480819Z. `is_active` answers true for C1 and
+false for C2 and C3, which is the whole point: only a settled ACTIVE is alive.
+
+The deployed code was read back out of the deploy receipt: 22,924 bytes of CRLF
+on chain against 22,336 bytes of LF in the tested file, the only difference
+being the final newline that the Studio paste drops. One earlier duplicate
+deploy of the same code, `0xf8BD31b7b2D277d967e3461AC0e52cD61dA6D842`
+(transaction `0xb5f51206af1f11d03b22ba6818d0e314d96c6f11613117d800157fa63e5db175`),
+holds no records: the Studio session did not show it as deployed, so the
+contract was deployed again before the demo ran. It is named here and cited
+nowhere else.
+
 ## What it stores
 
 One record per company page, ids `C1`, `C2`, capped at 2000. A write fetches
