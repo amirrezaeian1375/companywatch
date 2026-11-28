@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+node_modules/
+.env
+artifacts/
+smoke.log
+smoke-result.json
+demo-records.json
+demo-txs.json
+demo-regions.json
